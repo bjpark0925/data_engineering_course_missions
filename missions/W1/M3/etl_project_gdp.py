@@ -48,6 +48,12 @@ def parse_imf_gdp_table(soup):
 
                     gdp = cols[1].text.strip().replace(",", "").replace("−", "-")
                     year = cols[2].text.strip() # 연도 정보
+                    year = re.search(r'\d{4}', year) # 연도에서 숫자만 추출
+                    if year:
+                        year = int(year.group(0)) # 연도를 정수로 변환
+                    else:
+                        continue
+
                     try:
                         gdp = float(gdp) # 숫자 변환
                         data.append({
@@ -67,7 +73,7 @@ def convert_and_sort_gdp(df):
     df["GDP_Billion_USD"] = df["GDP_Million_USD"] / 1000 # 단위 변환
     df = df.round({"GDP_Billion_USD": 2}) # 소수점 2자리 반올림
     df = df.sort_values(by="GDP_Billion_USD", ascending=False).reset_index(drop=True)
-    write_log("GDP 변환 및 정렬 시작")
+    write_log("GDP 변환 및 정렬 완료")
     return df
 
 # DataFrame을 JSON 파일로 저장
@@ -89,14 +95,14 @@ def display_summary(df):
     write_log("GDP가 100B USD 이상인 국가 출력 시작")
     high_gdp = df[df["GDP_Billion_USD"] >= 100]
     #print("GDP가 100B USD 이상인 국가:")
-    print("Countries with GDP above 100B USD:")
+    print("\nCountries with GDP above 100B USD:")
     print(high_gdp[["Country", "GDP_Billion_USD"]])
     write_log("GDP가 100B USD 이상인 국가 출력 완료")
 
     write_log("Region별 상위 5개국 평균 GDP 출력 시작")
     region_map = load_region_map("region_map.json")
     df["Region"] = df["Country"].map(region_map).fillna("Other") # 매핑되지 않은 국가는 'Other' 처리
-    top5 = df.groupby("Region").apply(lambda x: x.nlargest(5, "GDP_Billion_USD")).reset_index(drop=True)
+    top5 = df.groupby("Region", group_keys=False).apply(lambda x: x.nlargest(5, "GDP_Billion_USD")).reset_index(drop=True)
     avg_gdp = top5.groupby("Region")["GDP_Billion_USD"].mean()
     #print("\nRegion별 상위 5개국 평균 GDP:")
     print("\nAverage GDP of the top 5 countries by Region:")
@@ -110,7 +116,7 @@ def main():
     url = "https://en.wikipedia.org/wiki/List_of_countries_by_GDP_(nominal)"
     soup = fetch_gdp_table(url)
     df = parse_imf_gdp_table(soup)
-    # Convert
+    # Transform
     df = convert_and_sort_gdp(df)
     # Load
     save_to_json(df)

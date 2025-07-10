@@ -1,0 +1,170 @@
+----------------------------------------------------
+2025-July-10-12-20-17, With SQL Code Execution
+----------------------------------------------------
+2025-July-10-12-20-17, ETL 전체 작업 시작
+2025-July-10-12-20-17, HTML fetch 시작
+2025-July-10-12-20-17, HTML fetch 완료
+2025-July-10-12-20-17, IMF GDP 테이블 파싱 시작
+2025-July-10-12-20-17, IMF GDP 테이블 파싱 완료
+2025-July-10-12-20-17, Transform 및 Region 추가 시작
+2025-July-10-12-20-17, Transform 및 Region 추가 완료
+2025-July-10-12-20-17, World_Economies.db SQLite 데이터베이스 저장 시작
+2025-July-10-12-20-18, World_Economies.db SQLite 데이터베이스 저장 완료
+2025-July-10-12-20-18, GDP가 100B USD 이상인 국가 출력 시작
+2025-July-10-12-20-18, GDP가 100B USD 이상인 국가 출력 완료
+2025-July-10-12-20-18, Region별 상위 5개국 평균 GDP 출력 시작
+2025-July-10-12-20-18, Region별 상위 5개국 평균 GDP 출력 완료
+2025-July-10-12-20-18, ETL 전체 작업 완료
+----------------------------------------------------
+2025-July-10-12-21-26, With SQL Code Execution
+----------------------------------------------------
+2025-July-10-12-21-26, ETL 전체 작업 시작
+2025-July-10-12-21-26, HTML fetch 시작
+2025-July-10-12-21-26, HTML fetch 완료
+2025-July-10-12-21-26, IMF GDP 테이블 파싱 시작
+2025-July-10-12-21-27, IMF GDP 테이블 파싱 완료
+2025-July-10-12-21-27, Transform 및 Region 추가 시작
+2025-July-10-12-21-27, Transform 및 Region 추가 완료
+2025-July-10-12-21-27, World_Economies.db SQLite 데이터베이스 저장 시작
+2025-July-10-12-21-27, World_Economies.db SQLite 데이터베이스 저장 완료
+2025-July-10-12-21-27, GDP가 100B USD 이상인 국가 출력 시작
+2025-July-10-12-21-27, GDP가 100B USD 이상인 국가 출력 완료
+2025-July-10-12-21-27, Region별 상위 5개국 평균 GDP 출력 시작
+2025-July-10-12-21-27, Region별 상위 5개국 평균 GDP 출력 완료
+2025-July-10-12-21-27, ETL 전체 작업 완료
+----------------------------------------------------
+2025-July-10-13-25-17, With SQL Code Execution
+----------------------------------------------------
+2025-July-10-13-25-17, ETL 전체 작업 시작
+2025-July-10-13-25-17, HTML fetch 시작
+2025-July-10-13-25-18, HTML fetch 완료
+2025-July-10-13-25-18, IMF GDP 테이블 파싱 시작
+2025-July-10-13-25-18, IMF GDP 테이블 파싱 완료
+2025-July-10-13-25-18, Transform 및 Region 추가 시작
+2025-July-10-13-25-18, Transform 및 Region 추가 완료
+2025-July-10-13-25-18, World_Economies.db SQLite 데이터베이스 저장 시작
+2025-July-10-13-25-18, World_Economies.db SQLite 데이터베이스 저장 완료
+2025-July-10-13-25-18, GDP가 100B USD 이상인 국가 출력 시작
+2025-July-10-13-25-18, GDP가 100B USD 이상인 국가 출력 완료
+2025-July-10-13-25-18, Region별 상위 5개국 평균 GDP 출력 시작
+2025-July-10-13-25-18, Region별 상위 5개국 평균 GDP 출력 완료
+2025-July-10-13-25-18, ETL 전체 작업 완료
+----------------------------------------------------
+2025-July-10-13-38-46, With SQL Code Execution
+----------------------------------------------------
+2025-July-10-13-38-46, ETL 전체 작업 시작
+2025-July-10-13-38-46, HTML fetch 시작
+2025-July-10-13-38-46, HTML fetch 완료
+2025-July-10-13-38-46, IMF GDP 테이블 파싱 시작
+2025-July-10-13-38-46, IMF GDP 테이블 파싱 완료
+2025-July-10-13-38-46, Transform 및 Region 추가 시작
+2025-July-10-13-38-46, Transform 및 Region 추가 완료
+2025-July-10-13-38-46, World_Economies.db SQLite 데이터베이스 저장 시작
+2025-July-10-13-38-46, World_Economies.db SQLite 데이터베이스 저장 완료
+2025-July-10-13-38-46, GDP가 100B USD 이상인 국가 출력 시작
+2025-July-10-13-38-46, GDP가 100B USD 이상인 국가 출력 완료
+2025-July-10-13-38-46, Region별 상위 5개국 평균 GDP 출력 시작
+2025-July-10-13-38-46, Region별 상위 5개국 평균 GDP 출력 완료
+2025-July-10-13-38-46, ETL 전체 작업 완료
+----------------------------------------------------
+2025-July-10-13-40-10, With SQL Code Execution
+----------------------------------------------------
+2025-July-10-13-40-10, ETL 전체 작업 시작
+2025-July-10-13-40-10, HTML fetch 시작
+2025-July-10-13-40-11, HTML fetch 완료
+2025-July-10-13-40-11, IMF GDP 테이블 파싱 시작
+2025-July-10-13-40-11, IMF GDP 테이블 파싱 완료
+2025-July-10-13-40-11, Transform 및 Region 추가 시작
+2025-July-10-13-40-11, Transform 및 Region 추가 완료
+2025-July-10-13-40-11, World_Economies.db SQLite 데이터베이스 저장 시작
+2025-July-10-13-40-11, World_Economies.db SQLite 데이터베이스 저장 완료
+2025-July-10-13-40-11, GDP가 100B USD 이상인 국가 출력 시작
+2025-July-10-13-40-11, GDP가 100B USD 이상인 국가 출력 완료
+2025-July-10-13-40-11, Region별 상위 5개국 평균 GDP 출력 시작
+2025-July-10-13-40-11, Region별 상위 5개국 평균 GDP 출력 완료
+2025-July-10-13-40-11, ETL 전체 작업 완료
+----------------------------------------------------
+2025-July-10-13-40-47, With SQL Code Execution
+----------------------------------------------------
+2025-July-10-13-40-47, ETL 전체 작업 시작
+2025-July-10-13-40-47, HTML fetch 시작
+2025-July-10-13-40-48, HTML fetch 완료
+2025-July-10-13-40-48, IMF GDP 테이블 파싱 시작
+2025-July-10-13-40-48, IMF GDP 테이블 파싱 완료
+2025-July-10-13-40-48, Transform 및 Region 추가 시작
+2025-July-10-13-40-48, Transform 및 Region 추가 완료
+2025-July-10-13-40-48, World_Economies.db SQLite 데이터베이스 저장 시작
+2025-July-10-13-40-48, World_Economies.db SQLite 데이터베이스 저장 완료
+2025-July-10-13-40-48, GDP가 100B USD 이상인 국가 출력 시작
+2025-July-10-13-40-48, GDP가 100B USD 이상인 국가 출력 완료
+2025-July-10-13-40-48, Region별 상위 5개국 평균 GDP 출력 시작
+2025-July-10-13-40-48, Region별 상위 5개국 평균 GDP 출력 완료
+2025-July-10-13-40-48, ETL 전체 작업 완료
+----------------------------------------------------
+2025-July-10-13-42-03, With SQL Code Execution
+----------------------------------------------------
+2025-July-10-13-42-03, ETL 전체 작업 시작
+2025-July-10-13-42-03, HTML fetch 시작
+2025-July-10-13-42-04, HTML fetch 완료
+2025-July-10-13-42-04, IMF GDP 테이블 파싱 시작
+2025-July-10-13-42-04, IMF GDP 테이블 파싱 완료
+2025-July-10-13-42-04, Transform 및 Region 추가 시작
+2025-July-10-13-42-04, Transform 및 Region 추가 완료
+2025-July-10-13-42-04, World_Economies.db SQLite 데이터베이스 저장 시작
+2025-July-10-13-42-04, World_Economies.db SQLite 데이터베이스 저장 완료
+2025-July-10-13-42-04, GDP가 100B USD 이상인 국가 출력 시작
+2025-July-10-13-42-04, GDP가 100B USD 이상인 국가 출력 완료
+2025-July-10-13-42-04, Region별 상위 5개국 평균 GDP 출력 시작
+2025-July-10-13-42-04, Region별 상위 5개국 평균 GDP 출력 완료
+2025-July-10-13-42-04, ETL 전체 작업 완료
+----------------------------------------------------
+2025-July-10-14-03-57, With SQL Code Execution
+----------------------------------------------------
+2025-July-10-14-03-57, ETL 전체 작업 시작
+2025-July-10-14-03-57, HTML fetch 시작
+2025-July-10-14-03-58, HTML fetch 완료
+2025-July-10-14-03-58, IMF GDP 테이블 파싱 시작
+2025-July-10-14-03-58, IMF GDP 테이블 파싱 완료
+2025-July-10-14-03-58, Transform 및 Region 추가 시작
+2025-July-10-14-03-58, Transform 및 Region 추가 완료
+2025-July-10-14-03-58, World_Economies.db SQLite 데이터베이스 저장 시작
+2025-July-10-14-03-58, World_Economies.db SQLite 데이터베이스 저장 완료
+2025-July-10-14-03-58, GDP가 100B USD 이상인 국가 출력 시작
+2025-July-10-14-03-58, GDP가 100B USD 이상인 국가 출력 완료
+2025-July-10-14-03-58, Region별 상위 5개국 평균 GDP 출력 시작
+2025-July-10-14-03-58, Region별 상위 5개국 평균 GDP 출력 완료
+2025-July-10-14-03-58, ETL 전체 작업 완료
+----------------------------------------------------
+2025-July-10-14-04-43, With SQL Code Execution
+----------------------------------------------------
+2025-July-10-14-04-43, ETL 전체 작업 시작
+2025-July-10-14-04-43, HTML fetch 시작
+2025-July-10-14-04-44, HTML fetch 완료
+2025-July-10-14-04-44, IMF GDP 테이블 파싱 시작
+2025-July-10-14-04-44, IMF GDP 테이블 파싱 완료
+2025-July-10-14-04-44, Transform 및 Region 추가 시작
+2025-July-10-14-04-44, Transform 및 Region 추가 완료
+2025-July-10-14-04-44, World_Economies.db SQLite 데이터베이스 저장 시작
+2025-July-10-14-04-44, World_Economies.db SQLite 데이터베이스 저장 완료
+2025-July-10-14-04-44, GDP가 100B USD 이상인 국가 출력 시작
+2025-July-10-14-04-44, GDP가 100B USD 이상인 국가 출력 완료
+2025-July-10-14-04-44, Region별 상위 5개국 평균 GDP 출력 시작
+2025-July-10-14-04-44, Region별 상위 5개국 평균 GDP 출력 완료
+2025-July-10-14-04-44, ETL 전체 작업 완료
+----------------------------------------------------
+2025-July-10-14-43-37, With SQL Code Execution
+----------------------------------------------------
+2025-July-10-14-43-37, ETL 전체 작업 시작
+2025-July-10-14-43-37, HTML fetch 시작
+2025-July-10-14-43-38, HTML fetch 완료
+2025-July-10-14-43-38, IMF GDP 테이블 파싱 시작
+2025-July-10-14-43-38, IMF GDP 테이블 파싱 완료
+2025-July-10-14-43-38, Transform 및 Region 추가 시작
+2025-July-10-14-43-38, Transform 및 Region 추가 완료
+2025-July-10-14-43-38, World_Economies.db SQLite 데이터베이스 저장 시작
+2025-July-10-14-43-38, World_Economies.db SQLite 데이터베이스 저장 완료
+2025-July-10-14-43-38, GDP가 100B USD 이상인 국가 출력 시작
+2025-July-10-14-43-38, GDP가 100B USD 이상인 국가 출력 완료
+2025-July-10-14-43-38, Region별 상위 5개국 평균 GDP 출력 시작
+2025-July-10-14-43-38, Region별 상위 5개국 평균 GDP 출력 완료
+2025-July-10-14-43-38, ETL 전체 작업 완료
