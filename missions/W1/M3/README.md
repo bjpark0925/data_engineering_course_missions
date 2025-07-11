@@ -7,8 +7,9 @@
 ## 파일 종류
 ### etl_project_gdp
 etl_project_gdp.py: 메인 파일  
-Countries_by_GDP.json: 추출한 GDP 정보 기록  
 etl_project_log.txt: 처리 과정 기록 로그 파일  
+Countries_by_GDP.json: 추출한 GDP 정보 기록  
+Countries_by_GDP_Region.json: Countries_by_GDP.json에 Region 정보 추가한 최종 테이블
 region_map.json: Country와 Region을 매핑한 정보  
 visualize_results.ipynb: 화면 출력 부분을 시각화한 ipynb 파일  
 ### etl_project_gdp_with_sql
