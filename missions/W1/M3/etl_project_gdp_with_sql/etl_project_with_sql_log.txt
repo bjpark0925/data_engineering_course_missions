@@ -168,3 +168,37 @@
 2025-July-10-14-43-38, Region별 상위 5개국 평균 GDP 출력 시작
 2025-July-10-14-43-38, Region별 상위 5개국 평균 GDP 출력 완료
 2025-July-10-14-43-38, ETL 전체 작업 완료
+----------------------------------------------------
+2025-July-11-15-30-27, With SQL Code Execution
+----------------------------------------------------
+2025-July-11-15-30-27, ETL 전체 작업 시작
+2025-July-11-15-30-27, HTML fetch 시작
+2025-July-11-15-30-28, HTML fetch 완료
+2025-July-11-15-30-28, IMF GDP 테이블 파싱 시작
+2025-July-11-15-30-28, IMF GDP 테이블 파싱 완료
+2025-July-11-15-30-28, Transform 및 Region 추가 시작
+2025-July-11-15-30-28, Transform 및 Region 추가 완료
+2025-July-11-15-30-28, World_Economies.db SQLite 데이터베이스 저장 시작
+2025-July-11-15-30-28, World_Economies.db SQLite 데이터베이스 저장 완료
+2025-July-11-15-30-28, GDP가 100B USD 이상인 국가 출력 시작
+2025-July-11-15-30-28, GDP가 100B USD 이상인 국가 출력 완료
+2025-July-11-15-30-28, Region별 상위 5개국 평균 GDP 출력 시작
+2025-July-11-15-30-28, Region별 상위 5개국 평균 GDP 출력 완료
+2025-July-11-15-30-28, ETL 전체 작업 완료
+----------------------------------------------------
+2025-July-11-15-30-34, With SQL Code Execution
+----------------------------------------------------
+2025-July-11-15-30-34, ETL 전체 작업 시작
+2025-July-11-15-30-34, HTML fetch 시작
+2025-July-11-15-30-34, HTML fetch 완료
+2025-July-11-15-30-34, IMF GDP 테이블 파싱 시작
+2025-July-11-15-30-34, IMF GDP 테이블 파싱 완료
+2025-July-11-15-30-34, Transform 및 Region 추가 시작
+2025-July-11-15-30-34, Transform 및 Region 추가 완료
+2025-July-11-15-30-34, World_Economies.db SQLite 데이터베이스 저장 시작
+2025-July-11-15-30-34, World_Economies.db SQLite 데이터베이스 저장 완료
+2025-July-11-15-30-34, GDP가 100B USD 이상인 국가 출력 시작
+2025-July-11-15-30-34, GDP가 100B USD 이상인 국가 출력 완료
+2025-July-11-15-30-34, Region별 상위 5개국 평균 GDP 출력 시작
+2025-July-11-15-30-34, Region별 상위 5개국 평균 GDP 출력 완료
+2025-July-11-15-30-34, ETL 전체 작업 완료
