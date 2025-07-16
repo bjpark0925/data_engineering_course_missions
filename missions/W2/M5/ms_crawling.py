@@ -62,7 +62,7 @@ for idx, block in enumerate(question_blocks):
             "date": date  # datetime 객체
         })
 
-# ✅ CSV 파일 저장
+# CSV 파일 저장
 csv_file = os.path.join(output_dir, "questions.csv")
 with open(csv_file, "w", newline="", encoding="utf-8") as f:
     writer = csv.writer(f)
@@ -71,14 +71,14 @@ with open(csv_file, "w", newline="", encoding="utf-8") as f:
         date_str = item["date"].strftime("%Y-%m-%d %H:%M:%S") if item["date"] else ""
         writer.writerow([item["title"], item["summary"], date_str])
 
-# ✅ 태그 텍스트 파일 저장
+# 태그 텍스트 파일 저장
 tag_file = os.path.join(output_dir, "tag.txt")
 with open(tag_file, "w", encoding="utf-8") as f:
     f.write(tag_text)
 
 print("requests.csv and tag.txt files have been saved in the output directory.")
 
-# ✅ 저장된 CSV 파일 불러와서 출력
+# 저장된 CSV 파일 불러와서 출력
 print("\n CSV file contents:")
 
 with open(csv_file, "r", encoding="utf-8") as f:
@@ -90,4 +90,3 @@ with open(csv_file, "r", encoding="utf-8") as f:
             print(f"[{row_idx}] Title: {row[0]}")
             print(f"    Summary: {row[1]}")
             print(f"    Date: {row[2]}\n")
-
