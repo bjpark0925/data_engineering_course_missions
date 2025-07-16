@@ -1,6 +1,12 @@
 import requests
 from bs4 import BeautifulSoup
 from datetime import datetime
+import csv
+import os
+
+# 저장 폴더
+output_dir = "output"
+os.makedirs(output_dir, exist_ok=True)
 
 # 타겟 URL
 url = "https://learn.microsoft.com/ko-kr/answers/tags/1114/windows-home-windows-10-platform-settings?orderby=updatedat&page=1"
@@ -19,7 +25,7 @@ if response.status_code != 200:
 # HTML 파싱
 soup = BeautifulSoup(response.text, "html.parser")
 
-# 태그 제목 추출
+# 태그 수집
 tag_heading = soup.select_one("#tagHeading")
 tag_text = tag_heading.get_text(strip=True) if tag_heading else "no tag heading"
 
@@ -56,11 +62,32 @@ for idx, block in enumerate(question_blocks):
             "date": date  # datetime 객체
         })
 
-# 결과 확인
-print(f"Common tag: {tag_text}\n")
+# ✅ CSV 파일 저장
+csv_file = os.path.join(output_dir, "questions.csv")
+with open(csv_file, "w", newline="", encoding="utf-8") as f:
+    writer = csv.writer(f)
+    writer.writerow(["title", "summary", "date"])  # 헤더
+    for item in results:
+        date_str = item["date"].strftime("%Y-%m-%d %H:%M:%S") if item["date"] else ""
+        writer.writerow([item["title"], item["summary"], date_str])
 
-for i, item in enumerate(results, 1):
-    print(f"[{i}] title: {item['title']}")
-    print(f"    summary: {item['summary']}")
-    date_str = item['date'].strftime("%Y-%m-%d %H:%M:%S") if item['date'] else "no date"
-    print(f"    date: {date_str}\n")
+# ✅ 태그 텍스트 파일 저장
+tag_file = os.path.join(output_dir, "tag.txt")
+with open(tag_file, "w", encoding="utf-8") as f:
+    f.write(tag_text)
+
+print("requests.csv and tag.txt files have been saved in the output directory.")
+
+# ✅ 저장된 CSV 파일 불러와서 출력
+print("\n CSV file contents:")
+
+with open(csv_file, "r", encoding="utf-8") as f:
+    reader = csv.reader(f)
+    for row_idx, row in enumerate(reader):
+        if row_idx == 0:
+            print(f"\n📝 Column: {row}")
+        else:
+            print(f"[{row_idx}] Title: {row[0]}")
+            print(f"    Summary: {row[1]}")
+            print(f"    Date: {row[2]}\n")
+
