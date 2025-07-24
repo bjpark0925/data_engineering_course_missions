@@ -12,7 +12,9 @@ services:
       - "8020:8020"  # HDFS NameNode HDFS API
       - "8042:8042"  # YARN NodeManager Web UI
     volumes:
-      - ./master/id_rsa.pub:/root/.ssh/authorized_keys
+      - ./hadoop-data/name:/opt/hadoop_tmp/dfs/name
+      - ./hadoop-data/data:/opt/hadoop_tmp/dfs/data
+      - ./master/ssh:/root/.ssh  # 앞의 SSH 공유까지 포함
     networks:
       hadoop:
         aliases:
@@ -25,6 +27,9 @@ services:
     build: ./worker
     container_name: worker1
     hostname: worker1
+    volumes:
+      - ./hadoop-data/worker1:/opt/hadoop_tmp/dfs/data
+      - ./master/ssh:/root/.ssh
     networks:
       hadoop:
         aliases:
@@ -34,6 +39,9 @@ services:
     build: ./worker
     container_name: worker2
     hostname: worker2
+    volumes:
+      - ./hadoop-data/worker2:/opt/hadoop_tmp/dfs/data
+      - ./master/ssh:/root/.ssh
     networks:
       hadoop:
         aliases:
@@ -43,6 +51,9 @@ services:
     build: ./worker
     container_name: worker3
     hostname: worker3
+    volumes:
+      - ./hadoop-data/worker3:/opt/hadoop_tmp/dfs/data
+      - ./master/ssh:/root/.ssh
     networks:
       hadoop:
         aliases:

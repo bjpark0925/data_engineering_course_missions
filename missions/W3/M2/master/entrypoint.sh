@@ -20,8 +20,8 @@ echo "[BOOT] Starting YARN..."
 start-yarn.sh
 
 # 셸 진입
-echo "Hadoop services started. Launching interactive shell..."
-exec /bin/bash
+#echo "Hadoop services started. Launching interactive shell..."
+#exec /bin/bash
 
 # 컨테이너 종료 방지용 대기
-#tail -f /dev/null
+tail -f /dev/null

@@ -43,8 +43,11 @@ COPY mapred-site.xml $HADOOP_HOME/etc/hadoop/mapred-site.xml
 COPY yarn-site.xml $HADOOP_HOME/etc/hadoop/yarn-site.xml
 COPY workers       $HADOOP_HOME/etc/hadoop/workers
 
-# SSH 공개키 파일 복사
-COPY id_rsa.pub /root/.ssh/authorized_keys
+# SSH 키 복사
+COPY ssh/ /root/.ssh/
+RUN chmod 600 /root/.ssh/id_rsa && \
+    chmod 600 /root/.ssh/id_rsa.pub && \
+    chmod 600 /root/.ssh/authorized_keys
 
 # 엔트리포인트 스크립트 복사 및 실행 권한 부여
 COPY entrypoint.sh /entrypoint.sh
