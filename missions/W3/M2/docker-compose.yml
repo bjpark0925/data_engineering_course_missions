@@ -15,10 +15,14 @@ services:
       - ./hadoop-data/name:/opt/hadoop_tmp/dfs/name
       - ./hadoop-data/data:/opt/hadoop_tmp/dfs/data
       - ./master/ssh:/root/.ssh  # 앞의 SSH 공유까지 포함
+      - ./scripts:/scripts # modify_config.py 관련
+      - ./master:/master # master 설정 파일 접근용
+      - ./worker:/worker # worker 설정 파일 접근용
     networks:
       hadoop:
         aliases:
           - master
+          - namenode
           - worker1
           - worker2
           - worker3
@@ -28,6 +32,7 @@ services:
     container_name: worker1
     hostname: worker1
     volumes:
+      - ./worker:/worker
       - ./hadoop-data/worker1:/opt/hadoop_tmp/dfs/data
       - ./master/ssh:/root/.ssh
     networks:
@@ -40,6 +45,7 @@ services:
     container_name: worker2
     hostname: worker2
     volumes:
+      - ./worker:/worker
       - ./hadoop-data/worker2:/opt/hadoop_tmp/dfs/data
       - ./master/ssh:/root/.ssh
     networks:
@@ -52,6 +58,7 @@ services:
     container_name: worker3
     hostname: worker3
     volumes:
+      - ./worker:/worker
       - ./hadoop-data/worker3:/opt/hadoop_tmp/dfs/data
       - ./master/ssh:/root/.ssh
     networks:

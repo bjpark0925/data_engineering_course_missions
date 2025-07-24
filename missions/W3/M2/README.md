@@ -1,13 +1,14 @@
-# W3M2a - Docker 기반 Hadoop 다중 노드 클러스터
+# Hadoop Multi-Node Cluster with Docker Compose
 
-본 프로젝트는 Docker와 Docker Compose를 이용해 **Apache Hadoop 다중 노드 클러스터(Master + 3 Worker)**를 구축하고, **HDFS 및 MapReduce 작업을 수행**하는 실습입니다.
+## 📌 프로젝트 개요
+
+이 프로젝트는 Apache Hadoop의 다중 노드 클러스터를 Docker Compose를 활용하여 구성한 것입니다. Master 노드와 3개의 Worker 노드로 구성되며, 각 컨테이너는 Hadoop 구성 요소(NameNode, DataNode, ResourceManager, NodeManager)를 실행합니다.
 
 ---
 
-## 📁 프로젝트 구조
+## 🗂️ 디렉토리 구조
 
 ```
-M2/
 ├── docker-compose.yml
 ├── master/
 │   ├── Dockerfile
@@ -15,45 +16,27 @@ M2/
 │   ├── core-site.xml
 │   ├── hdfs-site.xml
 │   ├── mapred-site.xml
-│   ├── yarn-site.xml
-│   ├── workers
-│   └── ssh/
-│       ├── id_rsa
-│       ├── id_rsa.pub
-│       └── authorized_keys
-└── worker/
-    ├── Dockerfile
-    ├── entrypoint.sh
-    ├── core-site.xml
-    ├── hdfs-site.xml
-    ├── mapred-site.xml
-    └── yarn-site.xml
+│   └── yarn-site.xml
+├── worker/
+│   ├── Dockerfile
+│   └── entrypoint.sh
+└── scripts/
+    ├── modify_config.py
+    ├── verify_config.py
+    └── restart_hadoop_services.sh
 ```
 
 ---
 
-## ⚙️ 사전 요구사항
+## 🛠️ Docker 이미지 빌드 및 컨테이너 실행
 
-- Docker
-- Docker Compose
+```bash
+docker-compose up --build -d
+```
 
 ---
 
-## 🚀 클러스터 실행 절차
-
-### 1. Docker 이미지 빌드
-
-```bash
-docker-compose build
-```
-
-### 2. 컨테이너 실행
-
-```bash
-docker-compose up -d
-```
-
-### 3. 마스터 컨테이너 진입
+## 🔑 컨테이너 진입
 
 ```bash
 docker exec -it master /bin/bash
@@ -61,130 +44,136 @@ docker exec -it master /bin/bash
 
 ---
 
-## 🔧 Hadoop 서비스 기동
-
-### 1. HDFS 및 YARN 데몬 자동 실행
-
-- 마스터: `start-dfs.sh`, `start-yarn.sh`가 `entrypoint.sh`에서 자동 실행됨
-- 워커: `hdfs --daemon start datanode`, `yarn --daemon start nodemanager` 자동 실행됨
-
-### 2. HDFS 상태 확인
+## 💾 HDFS 기본 사용 예시
 
 ```bash
-hdfs dfsadmin -report
-```
-
-→ `Live datanodes: 4` 출력 확인
-
----
-
-## 📂 HDFS 기본 작업
-
-### 1. HDFS 디렉토리 생성
-
-```bash
-hdfs dfs -mkdir -p /user/root/test
-```
-
-### 2. 로컬 파일 업로드
-
-```bash
-echo "Hello Hadoop Cluster!" > sample.txt
-hdfs dfs -put sample.txt /user/root/test/
-```
-
-### 3. 다운로드 및 내용 확인
-
-```bash
-hdfs dfs -get /user/root/test/sample.txt downloaded.txt
-cat downloaded.txt
-```
-
----
-
-## 🧠 MapReduce 샘플 작업
-
-### 1. 입력 파일 준비 및 업로드
-
-```bash
-mkdir input_dir
-echo "foo bar foo hadoop foo bar" > input_dir/file01.txt
-echo "hadoop map reduce example map map foo" > input_dir/file02.txt
-
+# HDFS 디렉토리 생성
 hdfs dfs -mkdir /input
-hdfs dfs -put input_dir/* /input/
-```
 
-### 2. WordCount 실행
+# 테스트 파일 업로드
+echo "hello world hadoop hello" > /tmp/hdfs_test_file.txt
+hdfs dfs -put /tmp/hdfs_test_file.txt /input
 
-```bash
-yarn jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-*.jar wordcount /input /output
-```
-
-### 3. 결과 확인
-
-```bash
+# 결과 확인
 hdfs dfs -cat /output/part-r-00000
 ```
 
-예시 출력:
-```
-bar     2
-example 1
-foo     4
-hadoop  2
-map     3
-reduce  1
-```
-
 ---
 
-## 🌐 웹 UI 정보
-
-- **HDFS Web UI**: [http://localhost:9870](http://localhost:9870)
-- **YARN ResourceManager UI**: [http://localhost:8088](http://localhost:8088)
-
----
-
-## 💾 데이터 영속성
-
-다음 경로들은 로컬 디렉토리와 볼륨 마운트되어 있어 컨테이너 재시작 시에도 데이터가 유지됩니다.
-
-- `/opt/hadoop_tmp/dfs/name` → `./hadoop-data/name`
-- `/opt/hadoop_tmp/dfs/data` → `./hadoop-data/data`
-
-### 테스트 방법
+## 🧠 MapReduce 워드카운트 실행
 
 ```bash
-# 컨테이너 중지
-docker-compose down
+hadoop jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-*.jar wordcount /input /output
+```
 
-# 컨테이너 재시작
-docker-compose up -d
+### ✅ 출력 예시
 
-# 마스터 컨테이너 재접속 후 파일 확인
-docker exec -it master /bin/bash
-hdfs dfs -ls -R /
+```text
+hadoop	1
+hello	2
+world	1
 ```
 
 ---
 
-## 📝 참고 사항
+## 🔄 구성 변경 및 서비스 재시작 스크립트
 
-- `WARN util.NativeCodeLoader: Unable to load native-hadoop library...` 메시지는 무시해도 무방합니다.
-- MapReduce 실행 실패 시, `mapred-site.xml`에 `HADOOP_MAPRED_HOME` 관련 설정을 추가해야 합니다.
+```bash
+# 구성값 수정
+python3 /scripts/modify_config.py
+
+# Hadoop 서비스 재시작
+bash /scripts/restart_hadoop_services.sh
+
+# 설정 검증
+python3 /scripts/verify_config.py
+```
+
+### ✅ 실행 예시 출력
+
+#### 🔧 modify\_config.py
+
+```text
+Processing directory: /master
+
+✔ Backed up /master/core-site.xml → /master/core-site.xml.bak
+
+→ fs.defaultFS updated: hdfs://master:9000 → hdfs://namenode:9000
+
+→ hadoop.tmp.dir added with value: /hadoop/tmp
+
+→ io.file.buffer.size added with value: 131072
+
+Modified core-site.xml
+
+✔ Backed up /master/hdfs-site.xml → /master/hdfs-site.xml.bak
+
+→ dfs.replication updated: 3 → 2
+
+→ dfs.blocksize added with value: 134217728
+
+→ dfs.namenode.name.dir updated: file:///opt/hadoop_tmp/dfs/name → /hadoop/dfs/name
+
+Modified hdfs-site.xml
+
+✔ Backed up /master/mapred-site.xml → /master/mapred-site.xml.bak
+
+→ mapreduce.jobhistory.address added with value: namenode:10020
+
+→ mapreduce.task.io.sort.mb added with value: 256
+```
+
+#### ♻️ restart\_hadoop\_services.sh
+
+```text
+[INFO] Stopping HDFS...
+[INFO] Stopping YARN...
+[INFO] Starting HDFS...
+[INFO] Starting YARN...
+```
+
+#### 🔍 verify\_config.py
+
+```text
+PASS: ['hdfs', 'getconf', '-confKey', 'fs.defaultFS'] -> hdfs://namenode:9000
+PASS: ['hdfs', 'getconf', '-confKey', 'hadoop.tmp.dir'] -> /hadoop/tmp
+PASS: ['hdfs', 'getconf', '-confKey', 'io.file.buffer.size'] -> 131072
+PASS: ['hdfs', 'getconf', '-confKey', 'dfs.replication'] -> 2
+PASS: ['hdfs', 'getconf', '-confKey', 'dfs.blocksize'] -> 134217728
+PASS: ['hdfs', 'getconf', '-confKey', 'dfs.namenode.name.dir'] -> /hadoop/dfs/name
+```
 
 ---
 
-## ✅ 과제 완료 체크리스트
+## ⚙️ 구현 시 고려한 사항
 
-- [x] Hadoop 다중 노드 클러스터 Docker 기반 구축
-- [x] SSH 통신 및 데몬 자동 실행
-- [x] HDFS 기본 작업 수행
-- [x] MapReduce 잡 실행 성공
-- [x] 데이터 영속성 검증 완료
-- [x] 웹 UI 접근 가능
+- Master 컨테이너에서는 hostname을 `namenode`로 설정하여 HDFS URI `hdfs://namenode:9000` 사용
+- Worker 컨테이너는 NodeManager 및 DataNode로 구성
+- 모든 컨테이너는 `hadoop` 네트워크에서 통신
+- `entrypoint.sh`에서 환경변수 설정 및 구성 파일 복사 수행
 
 ---
 
-이 프로젝트는 Hadoop 클러스터의 구조와 작동 원리를 실습을 통해 이해하고, Docker 기반 클러스터 환경을 구성하는 경험을 제공합니다.
+## 📌 주요 서비스 포트
+
+| 서비스             | 포트   | 설명 |
+| --------------- | ---- | -- |
+| NameNode Web UI | 9870 |    |
+
+| [http://localhost:9870](http://localhost:9870) |      |                                                |
+| ---------------------------------------------- | ---- | ---------------------------------------------- |
+| ResourceManager UI                             | 8088 | [http://localhost:8088](http://localhost:8088) |
+
+---
+
+## ✅ 마무리
+
+- 다중 노드 클러스터 구성 및 WordCount 잡 실행까지 성공
+- 문제 해결 과정 포함: 설정 파일 재반영, 데몬 재시작, 수동 포맷 등
+- 과제 요구사항 충족 완료
+
+---
+
+✅ **작성자**: [Your Name or GitHub ID]\
+📅 **작성일**: 2025-07-24
+

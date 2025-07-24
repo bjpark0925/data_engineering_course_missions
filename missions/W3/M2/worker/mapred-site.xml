@@ -18,4 +18,4 @@
     <name>mapreduce.reduce.env</name>
     <value>HADOOP_MAPRED_HOME=/opt/hadoop</value>
   </property>
-</configuration>
+<property><name>mapreduce.jobhistory.address</name><value>namenode:10020</value></property><property><name>mapreduce.task.io.sort.mb</name><value>256</value></property></configuration>
