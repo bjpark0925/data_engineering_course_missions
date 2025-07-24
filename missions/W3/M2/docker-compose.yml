@@ -1,0 +1,53 @@
+version: '3'
+services:
+  master:
+    build: ./master
+    container_name: master
+    hostname: master
+    ports:
+      - "9870:9870"  # HDFS Web UI
+      - "8088:8088"  # YARN Resource Manager Web UI
+      - "9000:9000"  # HDFS RPC
+      - "9864:9864"  # HDFS DataNode Web UI
+      - "8020:8020"  # HDFS NameNode HDFS API
+      - "8042:8042"  # YARN NodeManager Web UI
+    volumes:
+      - ./master/id_rsa.pub:/root/.ssh/authorized_keys
+    networks:
+      hadoop:
+        aliases:
+          - master
+          - worker1
+          - worker2
+          - worker3
+
+  worker1:
+    build: ./worker
+    container_name: worker1
+    hostname: worker1
+    networks:
+      hadoop:
+        aliases:
+          - worker1
+
+  worker2:
+    build: ./worker
+    container_name: worker2
+    hostname: worker2
+    networks:
+      hadoop:
+        aliases:
+          - worker2
+
+  worker3:
+    build: ./worker
+    container_name: worker3
+    hostname: worker3
+    networks:
+      hadoop:
+        aliases:
+          - worker3
+
+networks:
+  hadoop:
+    driver: bridge
