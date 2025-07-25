@@ -41,6 +41,18 @@ M2/
 
 ## 🚀 클러스터 실행 절차
 
+### 0. 사전 설정: 클러스터를 기존에 실행한 적이 있다면 필수. 아니면 생략해도 됨.
+```bash
+# 호스트에서 모든 HDFS 관련 볼륨 삭제
+sudo rm -rf ./hadoop-data
+
+# 이전 컨테이너 제거
+docker-compose down -v
+
+# 기존 이미지 정리(선택사항)
+docker image prune -f
+```
+
 ### 1. Docker 이미지 빌드
 
 ```bash
@@ -61,7 +73,7 @@ docker exec -it master /bin/bash
 
 ---
 
-## 🔧 Hadoop 서비스 기동
+## 🔧 Hadoop 서비스 기동(마스터 컨테이너 내부에서 진행)
 
 ### 1. HDFS 및 YARN 데몬 자동 실행
 
@@ -78,7 +90,7 @@ hdfs dfsadmin -report
 
 ---
 
-## 📂 HDFS 기본 작업
+## 📂 HDFS 기본 작업(마스터 컨테이너 내부에서 진행)
 
 ### 1. HDFS 디렉토리 생성
 
@@ -102,7 +114,7 @@ cat downloaded.txt
 
 ---
 
-## 🧠 MapReduce 샘플 작업
+## 🧠 MapReduce 샘플 작업(마스터 컨테이너 내부에서 진행)
 
 ### 1. 입력 파일 준비 및 업로드
 
@@ -176,7 +188,7 @@ hdfs dfs -ls -R /
 
 ---
 
-## ✅ 과제 완료 체크리스트
+## ✅ 미션 완료 체크리스트
 
 - [x] Hadoop 다중 노드 클러스터 Docker 기반 구축
 - [x] SSH 통신 및 데몬 자동 실행
@@ -187,4 +199,4 @@ hdfs dfs -ls -R /
 
 ---
 
-이 프로젝트는 Hadoop 클러스터의 구조와 작동 원리를 실습을 통해 이해하고, Docker 기반 클러스터 환경을 구성하는 경험을 제공합니다.
+미션을 통해 Hadoop 클러스터의 구조와 작동 원리를 이해하고, Docker 기반 클러스터 환경을 구성할 수 있었습니다.
