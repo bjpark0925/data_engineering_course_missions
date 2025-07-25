@@ -1,57 +1,34 @@
-# W3M2a - Docker 기반 Hadoop 다중 노드 클러스터
+# W3M3 - Word Count using MapReduce
 
-본 프로젝트는 Docker와 Docker Compose를 이용해 **Apache Hadoop 다중 노드 클러스터(Master + 3 Worker)**를 구축하고, **HDFS 및 MapReduce 작업을 수행**하는 실습입니다.
+## 📚 과제 개요
 
----
-
-## 📁 프로젝트 구조
-
-```
-M2/
-├── docker-compose.yml
-├── master/
-│   ├── Dockerfile
-│   ├── entrypoint.sh
-│   ├── core-site.xml
-│   ├── hdfs-site.xml
-│   ├── mapred-site.xml
-│   ├── yarn-site.xml
-│   ├── workers
-│   └── ssh/
-│       ├── id_rsa
-│       ├── id_rsa.pub
-│       └── authorized_keys
-└── worker/
-    ├── Dockerfile
-    ├── entrypoint.sh
-    ├── core-site.xml
-    ├── hdfs-site.xml
-    ├── mapred-site.xml
-    └── yarn-site.xml
-```
+목표: Apache Hadoop의 MapReduce 프레임워크를 활용해 영어 e-book 텍스트 파일의 단어 출현 빈도 계산하는 프로그램 작성 및 실행
 
 ---
 
-## ⚙️ 사전 요구사항
+## ✅ 기능 요약
 
-- Docker
-- Docker Compose
+- Python으로 작성된 Mapper와 Reducer 스크립트를 Hadoop Streaming으로 실행
+- 입력 파일은 Project Gutenberg에서 제공하는 **영문 e-book (Romeo and Juliet)** 사용
+- 결과는 단어별 출현 빈도를 내림차순으로 정렬하여 HDFS에 저장
 
 ---
 
-## 🚀 클러스터 실행 절차
+## 🔄 M2a 대비 변경점
 
-### 0. 사전 설정: 클러스터를 기존에 실행한 적이 있다면 필수. 아니면 생략해도 됨.
-```bash
-# 호스트에서 모든 HDFS 관련 볼륨 삭제
-sudo rm -rf ./hadoop-data
+- `master` 폴더에 MapReduce 스크립트 추가:
+  - `mapper.py`: 입력 텍스트에서 단어 추출 및 (word, 1) 출력
+  - `reducer.py`: 단어별 총합 계산 후 빈도 기준 내림차순 정렬 출력
+- `master/Dockerfile`에 아래 라인 추가:
+  ```dockerfile
+  COPY mapper.py /opt/hadoop/mapper.py
+  COPY reducer.py /opt/hadoop/reducer.py
+  RUN chmod +x /opt/hadoop/mapper.py /opt/hadoop/reducer.py
+  ```
 
-# 이전 컨테이너 제거
-docker-compose down -v
+---
 
-# 기존 이미지 정리(선택사항)
-docker image prune -f
-```
+## 🐳 Docker 환경 설정 및 실행
 
 ### 1. Docker 이미지 빌드
 
@@ -73,130 +50,126 @@ docker exec -it master /bin/bash
 
 ---
 
-## 🔧 Hadoop 서비스 기동(마스터 컨테이너 내부에서 진행)
+## 📁 입력 파일 준비 및 업로드
 
-### 1. HDFS 및 YARN 데몬 자동 실행
-
-- 마스터: `start-dfs.sh`, `start-yarn.sh`가 `entrypoint.sh`에서 자동 실행됨
-- 워커: `hdfs --daemon start datanode`, `yarn --daemon start nodemanager` 자동 실행됨
-
-### 2. HDFS 상태 확인
+### 1. Romeo and Juliet 다운로드 (로컬)
 
 ```bash
-hdfs dfsadmin -report
+wget https://www.gutenberg.org/cache/epub/1513/pg1513.txt -O Romeo_and_Juliet.txt
 ```
 
-→ `Live datanodes: 4` 출력 확인
-
----
-
-## 📂 HDFS 기본 작업(마스터 컨테이너 내부에서 진행)
-
-### 1. HDFS 디렉토리 생성
+### 2. master 컨테이너로 복사
 
 ```bash
-hdfs dfs -mkdir -p /user/root/test
+docker cp Romeo_and_Juliet.txt master:/root/romeo.txt
 ```
 
-### 2. 로컬 파일 업로드
+### 3. HDFS에 업로드
 
 ```bash
-echo "Hello Hadoop Cluster!" > sample.txt
-hdfs dfs -put sample.txt /user/root/test/
-```
-
-### 3. 다운로드 및 내용 확인
-
-```bash
-hdfs dfs -get /user/root/test/sample.txt downloaded.txt
-cat downloaded.txt
-```
-
----
-
-## 🧠 MapReduce 샘플 작업(마스터 컨테이너 내부에서 진행)
-
-### 1. 입력 파일 준비 및 업로드
-
-```bash
-mkdir input_dir
-echo "foo bar foo hadoop foo bar" > input_dir/file01.txt
-echo "hadoop map reduce example map map foo" > input_dir/file02.txt
-
-hdfs dfs -mkdir /input
-hdfs dfs -put input_dir/* /input/
-```
-
-### 2. WordCount 실행
-
-```bash
-yarn jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-*.jar wordcount /input /output
-```
-
-### 3. 결과 확인
-
-```bash
-hdfs dfs -cat /output/part-r-00000
-```
-
-예시 출력:
-```
-bar     2
-example 1
-foo     4
-hadoop  2
-map     3
-reduce  1
-```
-
----
-
-## 🌐 웹 UI 정보
-
-- **HDFS Web UI**: [http://localhost:9870](http://localhost:9870)
-- **YARN ResourceManager UI**: [http://localhost:8088](http://localhost:8088)
-
----
-
-## 💾 데이터 영속성
-
-다음 경로들은 로컬 디렉토리와 볼륨 마운트되어 있어 컨테이너 재시작 시에도 데이터가 유지됩니다.
-
-- `/opt/hadoop_tmp/dfs/name` → `./hadoop-data/name`
-- `/opt/hadoop_tmp/dfs/data` → `./hadoop-data/data`
-
-### 테스트 방법
-
-```bash
-# 컨테이너 중지
-docker-compose down
-
-# 컨테이너 재시작
-docker-compose up -d
-
-# 마스터 컨테이너 재접속 후 파일 확인
 docker exec -it master /bin/bash
-hdfs dfs -ls -R /
+hdfs dfs -mkdir -p /input
+hdfs dfs -put /root/romeo.txt /input/
+```
+
+### 4. 업로드 확인
+
+```bash
+hdfs dfs -ls /input
+hdfs dfs -cat /input/romeo.txt | head -n 20
+```
+
+#### 예시 출력
+```
+-rw-r--r--   3 root supergroup     169541 2025-07-25 14:47 /input/romeo.txt
+The Project Gutenberg eBook of Romeo and Juliet
+
+This ebook is for the use of anyone anywhere in the United States and
+most other parts of the world at no cost and with almost no restrictions
+whatsoever. You may copy it, give it away or re-use it under the terms
+of the Project Gutenberg License included with this ebook or online
+...
 ```
 
 ---
 
-## 📝 참고 사항
+## 🧠 MapReduce 작업 실행
 
-- `WARN util.NativeCodeLoader: Unable to load native-hadoop library...` 메시지는 무시해도 무방합니다.
-- MapReduce 실행 실패 시, `mapred-site.xml`에 `HADOOP_MAPRED_HOME` 관련 설정을 추가해야 합니다.
+### 1. 작업 실행 명령
+
+```bash
+hadoop jar $HADOOP_HOME/share/hadoop/tools/lib/hadoop-streaming-*.jar \
+  -input /input/romeo.txt \
+  -output /output/romeo_wordcount \
+  -mapper /opt/hadoop/mapper.py \
+  -reducer /opt/hadoop/reducer.py \
+  -file /opt/hadoop/mapper.py \
+  -file /opt/hadoop/reducer.py
+```
+
+### 2. 결과 확인
+
+```bash
+hdfs dfs -cat /output/romeo_wordcount/part-00000 | head -n 20
+```
+
+또는 결과를 로컬로 복사 후 확인:
+
+```bash
+hdfs dfs -get /output/romeo_wordcount ./wordcount_result
+cat wordcount_result/part-00000
+```
+
+#### 예시 출력
+```
+the     877
+and     806
+i       659
+to      626
+a       547
+of      518
+in      394
+is      372
+that    369
+you     368
+my      356
+s       324
+romeo   320
+with    300
+not     287
+thou    278
+me      266
+this    266
+for     251
+it      244
+...
+wrenching       1
+wretchedness    1
+wring           1
+writes          1
+wronged         1
+yard            1
+yellow          1
+yesternight     1
+yielding        1
+yoke            1
+yon             1
+youngest        1
+```
 
 ---
 
-## ✅ 미션 완료 체크리스트
+## 📌 과제 완료 체크리스트
 
-- [x] Hadoop 다중 노드 클러스터 Docker 기반 구축
-- [x] SSH 통신 및 데몬 자동 실행
-- [x] HDFS 기본 작업 수행
-- [x] MapReduce 잡 실행 성공
-- [x] 데이터 영속성 검증 완료
-- [x] 웹 UI 접근 가능
+- [x] Hadoop 클러스터 정상 기동 (master + 3 workers)
+- [x] Romeo and Juliet 텍스트 업로드 완료
+- [x] MapReduce 스크립트 작성 및 실행
+- [x] 단어 빈도 결과 확인
+- [x] README 문서화
 
 ---
 
-미션을 통해 Hadoop 클러스터의 구조와 작동 원리를 이해하고, Docker 기반 클러스터 환경을 구성할 수 있었습니다.
+## 📚 참고
+
+- eBook 출처: [Project Gutenberg - Romeo and Juliet](https://www.gutenberg.org/ebooks/1513)
+- Hadoop Streaming Documentation: https://hadoop.apache.org/docs/current/hadoop-streaming/HadoopStreaming.html
