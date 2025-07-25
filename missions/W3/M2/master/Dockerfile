@@ -43,6 +43,11 @@ COPY mapred-site.xml $HADOOP_HOME/etc/hadoop/mapred-site.xml
 COPY yarn-site.xml $HADOOP_HOME/etc/hadoop/yarn-site.xml
 COPY workers       $HADOOP_HOME/etc/hadoop/workers
 
+# MapReduce 스크립트 복사 및 실행 권한 부여
+COPY mapper.py /opt/hadoop/mapper.py
+COPY reducer.py /opt/hadoop/reducer.py
+RUN chmod +x /opt/hadoop/mapper.py /opt/hadoop/reducer.py
+
 # SSH 키 복사
 COPY ssh/ /root/.ssh/
 RUN chmod 600 /root/.ssh/id_rsa && \
