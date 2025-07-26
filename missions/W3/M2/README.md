@@ -41,21 +41,10 @@ M2/
 
 ## 🚀 클러스터 실행 절차
 
-### 0. 사전 설정: 클러스터를 기존에 실행한 적이 있다면 필수. 아니면 생략해도 됨.
-```bash
-# 호스트에서 모든 HDFS 관련 볼륨 삭제
-sudo rm -rf ./hadoop-data
-
-# 이전 컨테이너 제거
-docker-compose down -v
-
-# 기존 이미지 정리(선택사항)
-docker image prune -f
-```
-
 ### 1. Docker 이미지 빌드
 
 ```bash
+# 루트 디렉토리(M2)에서 실행
 docker-compose build
 ```
 
@@ -86,7 +75,27 @@ docker exec -it master /bin/bash
 hdfs dfsadmin -report
 ```
 
-→ `Live datanodes: 4` 출력 확인
+→ `Live datanodes: 3` 출력 확인
+
+```bash
+jps
+```
+
+→ `NameNode, SecondaryNameNode, ResourceManager, Jps` 출력 확인
+
+```bash
+ssh worker1 jps
+ssh worker2 jps
+ssh worker3 jps
+```
+
+→ `DataNode, NodeManager, Jps` 출력 확인
+
+- jps란?
+    Java Virtual Machine Process Status Tool의 약자
+    하둡은 야후의 Nutch 프로젝트에서 파생되어, Java로 작성된 프레임워크이다.
+    기본적으로 Java로 동작하지만
+    Streaming API를 통해 Python으로 MapReduce를 작성해도 Hadoop 환경에서 실행할 수 있음
 
 ---
 
