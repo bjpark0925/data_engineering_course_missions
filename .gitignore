@@ -6,3 +6,7 @@ hadoop-data
 Romeo_and_Juliet.txt
 training.1600000.processed.noemoticon.csv
 output_sentiment_M4
+ml-20m
+output-M5-local
+output-M6-local
+Appliances.jsonl
