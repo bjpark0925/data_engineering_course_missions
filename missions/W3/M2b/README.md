@@ -64,6 +64,14 @@ docker exec -it master /bin/bash
 ```bash
 python3 /scripts/verify_config.py
 ```
+예시 결과 (수정 전):
+
+```bash
+✅ PASS: core-site.xml: fs.defaultFS = hdfs://namenode:9000
+❌ FAIL: hdfs-site.xml: dfs.replication = 3 (expected: 2)
+❌ FAIL: yarn-site.xml: yarn.resourcemanager.address = None (expected: namenode:8032)
+...
+```
 
 ### ✅ 5. 설정 변경 수행
 
@@ -79,6 +87,14 @@ python3 /scripts/modify_config.py /opt/hadoop/etc/hadoop
 chmod +x /scripts/restart_hadoop_services.sh
 /scripts/restart_hadoop_services.sh
 ```
+예시 결과:
+```bash
+[✓] Modified: core-site.xml
+[✓] Modified: hdfs-site.xml
+[✓] Modified: mapred-site.xml
+[✓] Modified: yarn-site.xml
+✅ Hadoop services restarted.
+```
 
 ---
 
@@ -88,15 +104,28 @@ chmod +x /scripts/restart_hadoop_services.sh
 python3 /scripts/verify_config.py
 ```
 
+예시 결과 (수정 후):
+```bash
+✅ PASS: hdfs-site.xml: dfs.replication = 2
+✅ PASS: yarn-site.xml: yarn.scheduler.minimum-allocation-mb = 1024
+...
+```
+
 ---
 
 ## 📂 HDFS 테스트
-
+테스트 파일 생성 및 복제 검증
 ```bash
 echo "test hadoop with mapreduce and yarn" > test.txt
 hdfs dfs -mkdir -p /test
 hdfs dfs -put test.txt /test/
 hdfs fsck /test/test.txt -files -blocks -locations
+```
+
+```bash
+Default replication factor: 2
+Average block replication: 2.0
+Status: HEALTHY
 ```
 
 ---
@@ -108,6 +137,16 @@ hdfs dfs -mkdir -p /input
 hdfs dfs -put test.txt /input/
 hadoop jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-*.jar wordcount /input /output
 hdfs dfs -cat /output/part-r-00000
+```
+결과 확인:
+```bash
+and     1
+docker  1
+hadoop  2
+mapreduce       1
+test    1
+with    1
+yarn    1
 ```
 
 ### 🌐 웹 UI 확인
