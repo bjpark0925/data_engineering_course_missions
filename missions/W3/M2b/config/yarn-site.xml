@@ -10,6 +10,11 @@
     </property>
 
     <property>
+        <name>yarn.nodemanager.aux-services.mapreduce.shuffle.class</name>
+        <value>org.apache.hadoop.mapred.ShuffleHandler</value>
+    </property>
+
+    <property>
         <name>yarn.nodemanager.pmem-check-enabled</name>
         <value>false</value>
     </property>
@@ -18,4 +23,4 @@
         <name>yarn.nodemanager.vmem-check-enabled</name>
         <value>false</value>
     </property>
-</configuration>
+<property><name>yarn.resourcemanager.address</name><value>namenode:8032</value></property><property><name>yarn.nodemanager.resource.memory-mb</name><value>8192</value></property><property><name>yarn.scheduler.minimum-allocation-mb</name><value>1024</value></property></configuration>

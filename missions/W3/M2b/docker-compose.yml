@@ -1,0 +1,79 @@
+version: '3'
+services:
+  master:
+    build:
+      context: .
+      dockerfile: ./master/Dockerfile
+    container_name: master
+    hostname: namenode
+    ports:
+      - "9870:9870"  # HDFS Web UI
+      - "8088:8088"  # YARN Resource Manager Web UI
+      - "9000:9000"  # HDFS RPC
+      - "9864:9864"  # HDFS DataNode Web UI
+      - "8020:8020"  # HDFS NameNode HDFS API
+      - "8042:8042"  # YARN NodeManager Web UI
+      - "19888:19888" # MapReduce JobHistory Web UI
+    volumes:
+      - ./hadoop-data/master-name:/opt/hadoop_tmp/dfs/name       # NameNode 저장소
+      - ./hadoop-data/master-data:/opt/hadoop_tmp/dfs/data       # DataNode(마스터) 저장소
+      - ./master/ssh:/root/.ssh:ro                               # SSH 키 공유 (읽기 전용)
+      - ./scripts:/scripts                                       # modify_config.py 관련
+      - ./config/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml
+      - ./config/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml
+      - ./config/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml
+      - ./config/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml
+    networks:
+      hadoop:
+        aliases:
+          - namenode
+          - master
+
+  worker1:
+    build:
+      context: .
+      dockerfile: ./worker/Dockerfile
+    container_name: worker1
+    hostname: worker1
+    volumes:
+      - ./hadoop-data/worker1/data:/opt/hadoop_tmp/dfs/data
+      - ./master/ssh:/root/.ssh:ro
+      - ./config:/opt/hadoop/etc/hadoop
+    networks:
+      hadoop:
+        aliases:
+          - worker1
+
+  worker2:
+    build:
+      context: .
+      dockerfile: ./worker/Dockerfile
+    container_name: worker2
+    hostname: worker2
+    volumes:
+      - ./hadoop-data/worker2/data:/opt/hadoop_tmp/dfs/data
+      - ./master/ssh:/root/.ssh:ro
+      - ./config:/opt/hadoop/etc/hadoop
+    networks:
+      hadoop:
+        aliases:
+          - worker2
+
+  worker3:
+    build:
+      context: .
+      dockerfile: ./worker/Dockerfile
+    container_name: worker3
+    hostname: worker3
+    volumes:
+      - ./hadoop-data/worker3/data:/opt/hadoop_tmp/dfs/data
+      - ./master/ssh:/root/.ssh:ro
+      - ./config:/opt/hadoop/etc/hadoop
+    networks:
+      hadoop:
+        aliases:
+          - worker3
+
+networks:
+  hadoop:
+    driver: bridge
