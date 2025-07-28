@@ -1,0 +1,51 @@
+version: '3'
+services:
+  spark-master:
+    build: .
+    container_name: spark-master
+    hostname: spark-master
+    ports:
+      - "8080:8080"  # Web UI
+      - "7077:7077"  # Spark Master port
+    environment:
+      - SPARK_WORKLOAD=master
+    command: ["/opt/entrypoint.sh"]
+    networks:
+      - spark-net
+    volumes:
+      - ./spark:/opt/spark-apps
+      - ./data:/opt/spark-data
+
+  spark-worker-1:
+    build: .
+    container_name: spark-worker-1
+    hostname: spark-worker-1
+    environment:
+      - SPARK_WORKLOAD=worker
+      - SPARK_MASTER_URL=spark://spark-master:7077
+    command: ["/opt/entrypoint.sh"]
+    depends_on:
+      - spark-master
+    networks:
+      - spark-net
+    volumes:
+      - ./data:/opt/spark-data
+
+  spark-worker-2:
+    build: .
+    container_name: spark-worker-2
+    hostname: spark-worker-2
+    environment:
+      - SPARK_WORKLOAD=worker
+      - SPARK_MASTER_URL=spark://spark-master:7077
+    command: ["/opt/entrypoint.sh"]
+    depends_on:
+      - spark-master
+    networks:
+      - spark-net
+    volumes:
+      - ./data:/opt/spark-data
+
+networks:
+  spark-net:
+    driver: bridge
