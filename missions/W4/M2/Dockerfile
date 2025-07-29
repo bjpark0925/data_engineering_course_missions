@@ -18,7 +18,7 @@ ENV PATH=$JAVA_HOME/bin:$SPARK_HOME/bin:$SPARK_HOME/sbin:$PATH
 RUN apt update && apt install -y \
     curl wget git build-essential software-properties-common net-tools \
     python3 python3-pip openjdk-17-jdk \
-    && pip3 install pyspark \
+    && pip3 install pandas matplotlib seaborn pyspark \
     && rm -rf /var/lib/apt/lists/*
 
 # Spark 설치
