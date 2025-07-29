@@ -13,7 +13,7 @@ services:
     networks:
       - spark-net
     volumes:
-      - ./spark:/opt/spark-apps
+      - ./app:/opt/spark-apps
       - ./data:/opt/spark-data
 
   spark-worker-1:

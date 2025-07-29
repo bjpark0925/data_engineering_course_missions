@@ -10,4 +10,8 @@ SPARK_APP="/opt/spark/examples/src/main/python/pi.py"
 NUM_SAMPLES=10
 
 echo "📡 Submitting Spark job to $MASTER_URL..."
-/opt/spark/bin/spark-submit --master $MASTER_URL $SPARK_APP $NUM_SAMPLES
+docker exec -it spark-master /opt/spark/bin/spark-submit --master $MASTER_URL $SPARK_APP $NUM_SAMPLES
+
+echo ""
+echo "📊 Checking Spark Web UI for results: http://localhost:8080"
+echo "✅ Job submission complete."

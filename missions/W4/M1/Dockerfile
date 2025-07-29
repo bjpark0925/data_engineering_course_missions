@@ -6,8 +6,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk-arm64
 ENV SPARK_VERSION=4.0.0
 ENV SPARK_HOME=/opt/spark
-ENV PATH=$JAVA_HOME/bin:$PATH
-ENV PATH=$SPARK_HOME/bin:$SPARK_HOME/sbin:$PATH
+ENV PATH=$JAVA_HOME/bin:$SPARK_HOME/bin:$SPARK_HOME/sbin:$PATH
 
 # 필수 패키지 설치
 # curl: http 요청을 통해 파일(spark, 스크립트) 다운로드에 사용됨
@@ -19,6 +18,7 @@ ENV PATH=$SPARK_HOME/bin:$SPARK_HOME/sbin:$PATH
 RUN apt update && apt install -y \
     curl wget git build-essential software-properties-common net-tools \
     python3 python3-pip openjdk-17-jdk \
+    && pip3 install pyspark \
     && rm -rf /var/lib/apt/lists/*
 
 # Spark 설치
