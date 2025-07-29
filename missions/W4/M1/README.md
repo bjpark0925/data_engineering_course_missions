@@ -59,7 +59,7 @@ bash scripts/submit-estimate-pi.sh
 ```
 
 - `app/estimate_pi_save.py` 실행
-- 결과가 `/data/pi_estimate_csv/part-*.csv`로 저장됨
+- 결과가 `/data/output/part-*.csv`로 저장됨
 - 결과를 자동 출력
 
 ---
