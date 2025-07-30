@@ -28,7 +28,7 @@ df_manhattan = df_manhattan.withColumn("weekday", date_format("tpep_pickup_datet
 
 # ✅ 필요한 컬럼만 선택
 df_filtered = df_manhattan.select(
-    "weekday", "hour", "trip_duration_min", "trip_distance", "total_amount"
+    "tpep_pickup_datetime", "weekday", "hour", "trip_duration_min", "trip_distance", "total_amount"
 )
 
 # ✅ CSV로 저장
