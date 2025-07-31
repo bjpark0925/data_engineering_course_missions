@@ -76,8 +76,9 @@ ls data/input/processed/yellow_tripdata_2025-06.cleaned.csv/
 bash scripts/submit-filter.sh
 ls data/input/advanced/yellow_tripdata_2025-06.manhattan.weekday.csv/
 ```
-실행 결과  
-yellow_tripdata_2025-06.manhattan.weekday.csv 파일 최종 column: tpep_pickup_datetime(승차 시간 datetime), weekday(승차 요일), hour(승차 시간 hour), "trip_duration_min(하차 시간 - 승차 시간)", "trip_distance(운행 거리)", "total_amount(총 요금)"  
+- 실행 결과  
+    - yellow_tripdata_2025-06.manhattan.weekday.csv 파일 최종 column
+        - tpep_pickup_datetime(승차 시간 datetime), weekday(승차 요일), hour(승차 시간 hour), "trip_duration_min(하차 시간 - 승차 시간)", "trip_distance(운행 거리)", "total_amount(총 요금)"  
 
 4. 요일별/시간별 지표 계산:
 
