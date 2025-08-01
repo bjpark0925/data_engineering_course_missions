@@ -1,48 +1,54 @@
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import col, unix_timestamp
+import os
 
 # ✅ Spark 세션 생성
 spark = SparkSession.builder.appName("Preprocess_Taxi_Data").getOrCreate()
 
-# ✅ 데이터 경로 설정
-input_path = "/opt/spark-data/input/original/yellow_tripdata_2025-06.parquet"
-output_path = "/opt/spark-data/input/processed/yellow_tripdata_2025-06.cleaned.csv"
+# ✅ 처리할 월 리스트
+months = ["2025-01", "2025-06"]
 
-# ✅ 데이터 로드
-df = spark.read.parquet(input_path)
+for month in months:
+    print(f"📦 Processing {month}...")
 
-# ✅ 유효한 LocationID 범위 (1~265)
-valid_location = (col("PULocationID").between(1, 265)) & (col("DOLocationID").between(1, 265))
+    # 경로 설정
+    input_path = f"/opt/spark-data/input/original/yellow_tripdata_{month}.parquet"
+    output_path = f"/opt/spark-data/input/processed/{month}/yellow_tripdata_cleaned.csv"
 
-# ✅ trip_duration 계산 (분 단위)
-df = df.withColumn("tpep_pickup_datetime", col("tpep_pickup_datetime").cast("timestamp"))
-df = df.withColumn("tpep_dropoff_datetime", col("tpep_dropoff_datetime").cast("timestamp"))
-df = df.withColumn("trip_duration_min",
-                   (unix_timestamp("tpep_dropoff_datetime") - unix_timestamp("tpep_pickup_datetime")) / 60)
+    # 데이터 로드
+    df = spark.read.parquet(input_path)
 
-# ✅ 전처리 조건 정의 (이상치 제거)
-clean_conditions = (
-    (col("trip_distance") > 0) &
-    (col("fare_amount") >= 0) &
-    (col("total_amount") >= 0) &
-    (col("trip_duration_min") > 0) &
-    (col("passenger_count") > 0) &
-    valid_location
-)
+    # LocationID 범위 (1~265)
+    valid_location = (col("PULocationID").between(1, 265)) & (col("DOLocationID").between(1, 265))
 
-# ✅ 결측치 제거 대상 컬럼
-columns_with_nulls = [
-    "passenger_count", "RatecodeID", "store_and_fwd_flag",
-    "congestion_surcharge", "Airport_fee"
-]
+    # trip_duration 계산
+    df = df.withColumn("tpep_pickup_datetime", col("tpep_pickup_datetime").cast("timestamp"))
+    df = df.withColumn("tpep_dropoff_datetime", col("tpep_dropoff_datetime").cast("timestamp"))
+    df = df.withColumn("trip_duration_min",
+                       (unix_timestamp("tpep_dropoff_datetime") - unix_timestamp("tpep_pickup_datetime")) / 60)
 
-# ✅ 조건 필터링 및 결측치 제거
-df_cleaned = df.filter(clean_conditions).na.drop(subset=columns_with_nulls)
+    # 전처리 조건 정의
+    clean_conditions = (
+        (col("trip_distance") > 0) &
+        (col("fare_amount") >= 0) &
+        (col("total_amount") >= 0) &
+        (col("trip_duration_min") > 0) &
+        (col("passenger_count") > 0) &
+        valid_location
+    )
 
-# ✅ CSV로 저장
-df_cleaned.write.mode("overwrite").option("header", True).csv(output_path)
+    # 결측치 제거 대상
+    columns_with_nulls = [
+        "passenger_count", "RatecodeID", "store_and_fwd_flag",
+        "congestion_surcharge", "Airport_fee"
+    ]
 
-print(f"✔ 전처리 완료: {output_path}")
+    # 필터링 및 NA 제거
+    df_cleaned = df.filter(clean_conditions).na.drop(subset=columns_with_nulls)
 
-# 종료
+    # 저장
+    df_cleaned.write.mode("overwrite").option("header", True).csv(output_path)
+
+    print(f"✔ 전처리 완료: {output_path}")
+
 spark.stop()

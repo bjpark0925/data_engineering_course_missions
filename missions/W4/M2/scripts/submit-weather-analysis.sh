@@ -6,7 +6,4 @@ SPARK_APP="/opt/spark-apps/analyze_weather_correlation.py"
 echo "🌦 Submitting weather correlation analysis job to Spark..."
 docker exec -it spark-master /opt/spark/bin/spark-submit --master $MASTER_URL $SPARK_APP
 
-echo "📄 Result Preview:"
-docker exec -it spark-master bash -c "cat /opt/spark-data/output/weather_trip_correlation.csv/part-*.csv"
-
-echo "✅ Done."
+echo "✅ Done. Check output in /data/output/manhattan/{2025-01,2025-06}/weather_trip_merged.csv"
