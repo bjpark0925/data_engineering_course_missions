@@ -20,6 +20,8 @@ W5M2/
 │   │   └── yellow_tripdata_2025-06.cleaned.csv/   # 전처리 후 CSV (part-*.csv)
 │   └── output/
 │       └── analysis_results_2025-06/              # 분석 결과 저장 위치
+├── scripts/
+│   └── submit-analysis.sh              # analysis_dataframe.py 실행 스크립트
 ├── Dockerfile                          # Spark 실행 환경 이미지 정의
 ├── entrypoint.sh                       # 컨테이너 실행 시 스크립트
 ├── docker-compose.yml                  # Spark 컨테이너 구성 파일
